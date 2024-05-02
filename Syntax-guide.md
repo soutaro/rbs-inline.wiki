@@ -152,6 +152,16 @@ end
 > [!NOTE]
 > Overloaded methods cannot be defined with doc-style syntax.
 
+You can escape local variable names conflicting to keywords, like `returns`, `yields`, `skip`,  with `!`.
+
+```rb
+# @rbs !returns: bool
+# @rbs !yields: String
+# @rbs !skip: untyped
+def foo(returns, yields, skip)
+end
+```
+
 ### Overriding methods
 
 `# @rbs override` annotation tells the method is overriding the super class definition.
