@@ -9,6 +9,14 @@ We haven't provided completions built for language servers, but the following sn
 
 ```json
 {
+	"Magic comment": {
+		"scope": "ruby",
+		"prefix": "rbs_inline: enabled",
+		"body": [
+			"rbs_inline: enabled"
+		],
+		"description": "Enable RBS::Inline"
+	},
 	"Method parameter type": {
 		"scope": "ruby",
 		"prefix": "@rbs {variable}: {T}",
