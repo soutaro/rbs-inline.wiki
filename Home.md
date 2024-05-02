@@ -1,1 +1,3 @@
-Welcome to the rbs-inline wiki!
+* [[Syntax guide]]
+* [[Roadmap]]
+* [[Snippets]]
