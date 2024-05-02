@@ -70,8 +70,8 @@ Generics is supported with `# @rbs generic` annotation, like class definition.
 Module self type constraints can be defined with `# @rbs module-self` annotation.
 
 ```rb
+# @rbs module-self BasicObject
 module Kernel
-  # @rbs module-self BasicObject
 end
 ```
 
