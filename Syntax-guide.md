@@ -1,4 +1,4 @@
-### Magic comment
+## Magic comment
 
 `# rbs_inline: enabled` magic comment is required to generate RBS from Ruby code.
 
@@ -9,7 +9,7 @@ class Foo
 end
 ```
 
-### Defining classes
+## Defining classes
 
 The `class` syntax in Ruby is translated to class definition in RBS. Note that the class names and super class names must be constant syntax in Ruby.
 
@@ -56,7 +56,7 @@ class Bar < Struct.new(:size, :name, keyword_init: true)
 end
 ```
 
-### Defining modules
+## Defining modules
 
 The `module` syntax in Ruby is translated to a module definition in RBS. Note that the module name must be constant syntax in Ruby.
 
@@ -75,7 +75,7 @@ module Kernel
 end
 ```
 
-### Mixins
+## Mixins
 
 Mixin method calls with constant syntax -- `include`, `prepend`, and `extend` -- are translated to mixin syntax in RBS.
 
@@ -89,11 +89,11 @@ end
 
 The `#[` syntax allows mixing generic modules.
 
-### Method definitions
+## Method definitions
 
 We have two syntaxes for type of methods.
 
-#### `#::` syntax
+### `#::` syntax
 
 This is more primitive syntax. It allows writing RBS method type embedded in Ruby code.
 
@@ -110,7 +110,7 @@ end
 
 Having multiple `#::` syntax generates method definition with overloads.
 
-#### Doc style syntax
+### Doc style syntax
 
 Here is the example of doc style syntax.
 
@@ -152,7 +152,7 @@ end
 > [!NOTE]
 > Overloaded methods cannot be defined with doc-style syntax.
 
-#### Overriding methods
+### Overriding methods
 
 `# @rbs override` annotation tells the method is overriding the super class definition.
 
@@ -164,13 +164,13 @@ end
 
 This generates `def foo: ...`. We need this annotation to avoid having parameters types and the return type `untyped`, while we don't want to copy and paste the super method definition.
 
-#### Singleton methods
+### Singleton methods
 
 `def self.foo` syntax inside a class/module definition is supported.
 
 Other receivers nor singleton class definition syntax `<<self` are not supported.
 
-#### RBS annotations
+### RBS annotations
 
 `# @rbs %a{}` syntax allows giving annotations to methods.
 
@@ -180,7 +180,7 @@ def to_s #:: String
 end
 ```
 
-### Attributes
+## Attributes
 
 The standard attribute definition methods are supported -- `attr_reader`, `attr_writer`, and `attr_accessor`.
 
@@ -193,7 +193,7 @@ end
 
 Attribute names defined with symbol literal are supported. One attribute method call can have several names, but all of them will have the same type.
 
-### Instance variables
+## Instance variables
 
 You can use `# @rbs @var: Type` annotation.
 
@@ -204,7 +204,7 @@ class Foo
 end
 ```
 
-### Constant types
+## Constant types
 
 Add `#::` syntax to declare constant of a specific type. The gem infers some simple types for literals.
 
@@ -214,7 +214,7 @@ VERSION = "1.2.3"
 Foo = [1,2,3].sample #:: Integer
 ```
 
-### Alias
+## Alias
 
 `alias` syntax in Ruby code is detected and `alias` declaration will be generated in RBS.
 
@@ -227,7 +227,7 @@ class Foo
 end
 ```
 
-### Skipping constructs
+## Skipping constructs
 
 You may want to `# @rbs skip` annotation to skip generating RBS definition.
 
@@ -243,7 +243,7 @@ class Foo
 end
 ```
 
-### Embedding RBS elements directly
+## Embedding RBS elements directly
 
 We have `# @rbs!` annotation for something not covered by the annotations.
 
