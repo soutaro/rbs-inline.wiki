@@ -152,7 +152,7 @@ end
 ```
 
 > [!NOTE]
-> Overloaded methods cannot be defined with doc-style syntax.
+> Overloaded methods nor generic methods cannot be defined with doc-style syntax.
 
 You can escape local variable names conflicting to keywords, like `returns`, `yields`, `skip`,  with `!`.
 
