@@ -117,8 +117,10 @@ Here is the example of doc style syntax.
 ```rb
 # @rbs size: Integer -- The size of the section in px
 # @rbs title: String -- Title of the section
+# @rbs rest: Array[String] -- Type of rest args must be `Array[T]`
+* @rbs kwrest: Hash[Symbol, untyped] -- Type of keyword rest args must be `Hash[K, V]`
 # @rbs returns Section? -- Returns the new section or `nil`
-def section(size, title: "Hello")
+def section(size, title: "Hello", *rest, **kwrest)
 end
 ```
 
