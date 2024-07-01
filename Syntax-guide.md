@@ -77,6 +77,24 @@ module Kernel
 end
 ```
 
+## Blocks defining classes and modules
+
+For method calls with blocks that defines modules/classes implicitly, we introduce `@rbs class` and `@rbs module` syntax.
+
+```rb
+module Foo
+  extend ActiveSupport::Concern
+
+  # @rbs module ClassMethods
+  class_methods do
+    # @rbs () -> Integer
+    def foo = 123
+  end
+end
+```
+
+The `@rbs module` and `@rbs class` annotations accepts RBS syntax for opening modules/classes. `end` is omitted.
+
 ## Mixins
 
 Mixin method calls with constant syntax -- `include`, `prepend`, and `extend` -- are translated to mixin syntax in RBS.
