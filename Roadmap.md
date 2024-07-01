@@ -1,6 +1,6 @@
 We have some unsupported features, and here are some plans/ideas for them.
 
-| Ruby construct |
+| Ruby constructs |
 |----------------|
 | Class variable |
 | Module functions |
