@@ -1,16 +1,18 @@
 We have some unsupported features, and here are some plans/ideas for them.
 
-| Ruby construct | Note |
-|----------------|------|
-| Singleton class definition | `<<self` will be supported |
-| Class variable | Not supported yet |
+| Ruby construct |
+|----------------|
+| Class variable |
+| Module functions |
 
-| RBS constructs | Note |
-|----------------|------|
-| Interface declaration | You can use `# @rbs!` |
-| Type alias declaration | You can use `# @rbs!` |
-| Overload level annotation | Not supported yet |
-| Class/module alias | Not supported yet |
+| RBS constructs |
+|----------------|
+| Interface declaration |
+| Type alias declaration |
+| Overload level annotation |
+| Class/module alias |
+
+Note that the unsupported features above can be defined with `# @rbs!` syntax.
 
 | Editor features | Note |
 |-----------------|------|
