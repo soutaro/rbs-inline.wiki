@@ -9,6 +9,8 @@ class Foo
 end
 ```
 
+You can also use `# rbs_inline: disable` magic comment for `--opt-out` options.
+
 ## Defining classes
 
 The `class` syntax in Ruby is translated to class definition in RBS. Note that the class names and super class names must be constant syntax in Ruby.
