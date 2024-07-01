@@ -113,22 +113,39 @@ The `#[` syntax allows mixing generic modules.
 
 We have two syntaxes for type of methods.
 
-### `#::` syntax
+### `#:` syntax
 
 This is more primitive syntax. It allows writing RBS method type embedded in Ruby code.
 
 ```rb
-#:: () -> String
+#: () -> String
 def to_s
 end
 
-#:: (?Regexp?) -> Enumerator[String, void]
-#:: (?Regexp?) { (String) -> void } -> void
+#: (?Regexp?) -> Enumerator[String, void]
+#: (?Regexp?) { (String) -> void } -> void
 def each_person(pattern = nil, &block)
 end
 ```
 
 Having multiple `#::` syntax generates method definition with overloads.
+
+### `# @rbs` syntax
+
+You can also write method types after `# @rbs` keyword.
+
+```rb
+# @rbs () -> String
+def to_s
+end
+
+# @rbs (?Regexp?) -> Enumerator[String, void]
+#    | (?Regexp?) { (String) -> void } -> void
+def each_person(pattern = nil, &block)
+end
+```
+
+Note that the `@rbs METHOD-TYPE` syntax allows writing method overloadings with `|`s.
 
 ### Doc style syntax
 
@@ -137,50 +154,47 @@ Here is the example of doc style syntax.
 ```rb
 # @rbs size: Integer -- The size of the section in px
 # @rbs title: String -- Title of the section
-# @rbs rest: Array[String] -- Type of rest args must be `Array[T]`
-# @rbs kwrest: Hash[Symbol, untyped] -- Type of keyword rest args must be `Hash[K, V]`
-# @rbs returns Section? -- Returns the new section or `nil`
+# @rbs *rest: String -- Type of rest args must be `Array[T]`
+# @rbs **kwrest: untyped -- Type of keyword rest args must be `Hash[K, V]`
+# @rbs return: Section? -- Returns the new section or `nil`
 def section(size, title: "Hello", *rest, **kwrest)
 end
 ```
 
 You can write down type of parameters like `# @rbs var: TYPE -- some comments`. The `@rbs returns` defines the return type.
 
-The block types can be defined with `# @rbs yields` annotations.
+The block types can be defined with `# @rbs &block:` annotations.
 
 ```rb
-# @rbs yields -- Block is required, but not clear what will be yielded
+# @rbs &: (?) -> untyped -- Block is required, but not clear what will be yielded
 def foo
   yield 1
   yield 2, "true"
 end
 
-# @rbs yields [optional] -- Block is optional
+# @rbs &: ? (?) -> untyped -- Block is optional
 def bar
 end
 
-# @rbs yields (String) -> void -- It yields String
+# @rbs &: (String) -> void -- It yields String
 def baz
 end
 ```
 
-We also have `#::` syntax at method definition which allows defining method return type.
+We also have `#:` syntax at method definition which allows defining method return type.
 
 ```rb
-def to_s #:: String
+def to_s #: String
 end
 ```
 
-> [!NOTE]
-> Overloaded methods nor generic methods cannot be defined with doc-style syntax.
-
-You can escape local variable names conflicting to keywords, like `returns`, `yields`, `skip`,  with `!`.
+The parse now handles parameter type declarations even with keywords. The only exception is return type, and the `return` keyword should be escaped as `!return` for the type of the parameter.
 
 ```rb
-# @rbs !returns: bool
-# @rbs !yields: String
-# @rbs !skip: untyped
-def foo(returns, yields, skip)
+# @rbs yields: String
+# @rbs skip: untyped
+# @rbs !return: bool
+def foo(return:, yields:, skip:) #: void
 end
 ```
 
@@ -218,8 +232,8 @@ The standard attribute definition methods are supported -- `attr_reader`, `attr_
 
 ```rb
 class Foo
-  attr_reader :name #:: String
-  attr_reader :size, :count #:: Integer
+  attr_reader :name #: String
+  attr_reader :size, :count #: Integer
 end
 ```
 
@@ -238,7 +252,7 @@ end
 
 ## Constant types
 
-Add `#::` syntax to declare constant of a specific type. The gem infers some simple types for literals.
+Add `#:` syntax to declare constant of a specific type. The gem infers some simple types for literals.
 
 ```rb
 VERSION = "1.2.3"
@@ -289,6 +303,7 @@ class Person
 
   # @rbs!
   #   attr_accessor id (): Integer
+  #
   #   attr_accessor name (): String
 end
 ```
