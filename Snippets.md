@@ -27,19 +27,35 @@ We haven't provided completions built for language servers, but the following sn
 	},
 	"Method return type": {
 		"scope": "ruby",
-		"prefix": "@rbs returns {T}",
+		"prefix": "@rbs return: {T}",
 		"body": [
-			"@rbs returns ${1:type}"
+			"@rbs return: ${1:type}"
 		],
 		"description": "Return type of a method"
 	},
-	"Yields type": {
+	"Block type": {
 		"scope": "ruby",
-		"prefix": "@rbs yields {() -> T}",
+		"prefix": "@rbs &{block}: () -> T",
 		"body": [
-			"@rbs method: ${1:method-type}"
+			"@rbs &${1:block}: ${2:method-type}"
 		],
-		"description": "Type of a method"
+		"description": "Type of a block parameter"
+	},
+	"Splat parameter type": {
+		"scope": "ruby",
+		"prefix": "@rbs *{args}: T",
+		"body": [
+			"@rbs *${1:args}: ${2:type}"
+		],
+		"description": "Type of a splat parameter"
+	},
+	"Double splat parameter type": {
+		"scope": "ruby",
+		"prefix": "@rbs **{opts}: T",
+		"body": [
+			"@rbs **${1:opts}: ${2:type}"
+		],
+		"description": "Type of a splat parameter"
 	},
 	"`use` directive": {
 		"scope": "ruby",
@@ -119,8 +135,21 @@ We haven't provided completions built for language servers, but the following sn
 		"prefix": "@rbs %a{}",
 		"body": ["@rbs %a{${1}}"],
 		"description": "Insert RBS annotation"
+	},
+	"module-decl": {
+		"scope": "ruby",
+		"prefix": "@rbs module {M}",
+		"body": ["@rbs module ${1:module-name}"],
+		"description": "Module declaration"
+	},
+	"class-decl": {
+		"scope": "ruby",
+		"prefix": "@rbs class {C}",
+		"body": ["@rbs class ${1:module-name}"],
+		"description": "Class declaration"
 	}
 }
+
 ```
 
 </details>
