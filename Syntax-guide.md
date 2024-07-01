@@ -272,3 +272,11 @@ class Person
   #   attr_accessor name (): String
 end
 ```
+
+## Deprecated syntaxes
+
+### 0.5.0
+
+* `# @rbs returns T` is deprecated. Use `# @rbs return: T`.
+* `# @rbs yields: T` is deprecated. Use `# @rbs &block: T` syntax.
+* `#::` is deprecated. Use `#:` syntax.
