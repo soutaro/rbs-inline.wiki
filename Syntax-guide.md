@@ -9,7 +9,7 @@ class Foo
 end
 ```
 
-You can also use `# rbs_inline: disable` magic comment for `--opt-out` options.
+You can also use `# rbs_inline: disabled` magic comment for `--opt-out` options.
 
 ## Defining classes
 
@@ -128,7 +128,7 @@ def each_person(pattern = nil, &block)
 end
 ```
 
-Having multiple `#::` syntax generates method definition with overloads.
+Having multiple `#:` syntax generates method definition with overloads.
 
 ### `# @rbs` syntax
 
@@ -154,31 +154,40 @@ Here is the example of doc style syntax.
 ```rb
 # @rbs size: Integer -- The size of the section in px
 # @rbs title: String -- Title of the section
-# @rbs *rest: String -- Type of rest args must be `Array[T]`
-# @rbs **kwrest: untyped -- Type of keyword rest args must be `Hash[K, V]`
+# @rbs *rest: String -- Type of the rest args
+# @rbs **kwrest: untyped -- Type of the keyword rest args
 # @rbs return: Section? -- Returns the new section or `nil`
 def section(size, title: "Hello", *rest, **kwrest)
 end
 ```
 
-You can write down type of parameters like `# @rbs var: TYPE -- some comments`. The `@rbs returns` defines the return type.
+You can write down type of parameters like `# @rbs var: TYPE -- some comments`. The `@rbs return: TYPE` defines the return type.
 
 The block types can be defined with `# @rbs &block:` annotations.
 
 ```rb
-# @rbs &: (?) -> untyped -- Block is required, but not clear what will be yielded
-def foo
+# @rbs &block: (?) -> untyped -- Block is required, but not clear what will be yielded
+def foo(&block)
   yield 1
   yield 2, "true"
 end
 
-# @rbs &: ? (?) -> untyped -- Block is optional
-def bar
+# @rbs &block: ? (?) -> untyped -- Block is optional
+def bar(&block)
 end
 
 # @rbs &: (String) -> void -- It yields String
 def baz
 end
+```
+
+The variable names of `*`, `**`, and `&` syntax are optional, as the omission is allowed in Ruby too.
+
+```rb
+# @rbs *: untyped
+# @rbs **: String
+# @rbs &: ? (String) -> bool
+def foo(*, **) = nil
 ```
 
 We also have `#:` syntax at method definition which allows defining method return type.
