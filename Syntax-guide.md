@@ -153,11 +153,13 @@ Here is the example of doc style syntax.
 
 ```rb
 # @rbs size: Integer -- The size of the section in px
+# @rbs optional: Integer -- Type of the optional parameter
 # @rbs title: String -- Title of the section
+# @rbs content: String -- Type of the optional keyword parameter
 # @rbs *rest: String -- Type of the rest args
 # @rbs **kwrest: untyped -- Type of the keyword rest args
 # @rbs return: Section? -- Returns the new section or `nil`
-def section(size, title: "Hello", *rest, **kwrest)
+def section(size, optional=123, title:, content: "Hello!", *rest, **kwrest)
 end
 ```
 
