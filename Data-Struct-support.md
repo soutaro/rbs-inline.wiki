@@ -1,3 +1,6 @@
+> [!Note]
+> Data/Struct support will be available with rbs-inline-0.6.
+
 RBS::Inline defines classes for `Data.define` and `Struct.new` calls.
 
 It detects assignments of the result of the calls to constants.
