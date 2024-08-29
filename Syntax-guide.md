@@ -233,7 +233,7 @@ Other receivers nor singleton class definition syntax `<<self` are not supported
 
 ```rb
 # @rbs %a{pure} %a{another:annotation}
-def to_s #:: String
+def to_s #: String
 end
 ```
 
@@ -268,7 +268,7 @@ Add `#:` syntax to declare constant of a specific type. The gem infers some simp
 ```rb
 VERSION = "1.2.3"
 
-Foo = [1,2,3].sample #:: Integer
+Foo = [1,2,3].sample #: Integer
 ```
 
 ## Alias
@@ -277,7 +277,7 @@ Foo = [1,2,3].sample #:: Integer
 
 ```rb
 class Foo
-  def ==(other) #:: bool
+  def ==(other) #: bool
   end
 
   alias eql? ==
